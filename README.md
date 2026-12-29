@@ -28,6 +28,7 @@ This covers the `k = 1` infinite families `n = 2^e + 1` and `n = 2^e + 2` only. 
 - `Erdos699I4K2.lean`: unconditionally eliminates all `k = 2` prime-power families `n = 2 * p^e + r` at `i = 4`, for all primes `p >= 5`, `e >= 1`, all `r in {0, 1, 2, 3}`, and all `5 <= j <= (2 * p^e + r) / 2` (`erdos699_four_k2_prime_pow`).
 - `Erdos699GenIK2.lean`: generalizes `k = 2` to all `i >= 2`, all primes `p > i`, `e >= 1`, `r < i`, proving the unconditional reduction `p | choose n i /\ (p | choose n j \/ exists t <= r / 2, j = p^e + t)` (`erdos699_gen_i_k2_reduction`) plus exact witness-conditional theorems for `n = 2 * p^e` (`erdos699_gen_i_k2_r0`) and `n = 2 * p^e + 1` (`erdos699_gen_i_k2_r1`).
 - `Erdos699K4.lean`: unconditionally eliminates all `k = 4` odd prime-power families `n = 4 * p^e + r` at `i = 3`, for all primes `p >= 3` with `p >= 5` or `e >= 2`, all `r in {0, 1, 2}`, and all `4 <= j <= (4 * p^e + r) / 2` (`erdos699_three_k4_prime_pow`).
+- `Erdos699GenIGenM.lean`: unifies ALL `i >= 2` and ALL `m >= 1` (`k = 1, 2, 3, 4, ...`) prime-power reductions `n = m * p^e + r` (`p > i`, `e >= 1`, `r < i`, `i < j <= n / 2`), proving `p | choose n i /\ (p | choose n j \/ exists c t, 1 <= c /\ 2 * c <= m /\ t <= r /\ j = c * p^e + t)` (`erdos699_gen_i_gen_m_reduction`), the unconditional `m = 1` corollary (`erdos699_gen_i_m1_cor`), and the exact witness-closing theorem (`erdos699_gen_i_gen_m_witness`).
 
 This covers the infinite families above only. It does not claim a full resolution of Erdos #699 or `i = 3` for arbitrary `k`.
 
@@ -55,6 +56,7 @@ lean -DautoImplicit=false Erdos699K3.lean
 lean -DautoImplicit=false Erdos699I4K2.lean
 lean -DautoImplicit=false Erdos699GenIK2.lean
 lean -DautoImplicit=false Erdos699K4.lean
+lean -DautoImplicit=false Erdos699GenIGenM.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -76,6 +78,9 @@ Axiom audit output:
 - `Erdos699GenIK2.erdos699_gen_i_k2_r0`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699GenIK2.erdos699_gen_i_k2_r1`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699K4.erdos699_three_k4_prime_pow`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699GenIGenM.erdos699_gen_i_gen_m_reduction`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699GenIGenM.erdos699_gen_i_m1_cor`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699GenIGenM.erdos699_gen_i_gen_m_witness`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
