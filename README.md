@@ -8,7 +8,7 @@ Author: Jarett Dunn (`@staccoverflow`).
 
 Erdos Problem #699 asks whether for all `1 <= i < j <= n / 2`, there exists a prime `p >= i` dividing `gcd(C(n, i), C(n, j))`.
 
-In Arshad Shaik (2026) / `formal-conjectures` (`FC#12809`), the `i = 3` shape theorem shows that any counterexample `(n, 3, j)` with `3 < j <= n / 2` must have a prime power `2^e` dividing `n`, `n - 1`, or `n - 2` with `16 * (n - 1)^3 <= 27 * (2^e)^4`.
+In Arshad Shaik (2026) / `arshad3e/erdos-699-index-3` (`doi:10.5281/zenodo.25439464`, `formal-conjectures` `FC#12809`), the `i = 3` shape theorem shows that any counterexample `(n, 3, j)` with `3 < j <= n / 2` must have a prime power `2^e` dividing `n`, `n - 1`, or `n - 2` with `16 * (n - 1)^3 <= 27 * (2^e)^4` (and verifies all `n <= 3.3 * 10^24` computationally). The Lean files in this repository are strictly complementary: they unconditionally eliminate entire infinite families for all `e` (not just bounded `n`).
 
 This repository proves unconditionally in Lean 4.37.1 (with zero Mathlib, zero `Std` imports, zero `sorry`, zero `native_decide`, and standard axioms only) that no counterexample exists for:
 
@@ -23,6 +23,7 @@ This covers the `k = 1` infinite families `n = 2^e + 1` and `n = 2^e + 2` only. 
 - `Erdos699PrimePow.lean`: unconditionally eliminates all `k = 1` odd prime-power families `p^e | n - r` with `n < 2 * p^e` (including `n = p^e + r`), for all primes `p >= 3` with `p >= 5` or `e >= 2`, all `r in {0, 1, 2}`, and all `4 <= j <= n / 2` (`erdos699_three_prime_pow_dvd`, `erdos699_three_prime_pow_add`).
 - `Erdos699General.lean`: proves the general Erdos-Szekeres (`p > i`) theorem for all `n, i, j` with `1 <= i < j <= n / 2` and `gcd(n, i!) = 1` (`erdos699_coprime_fact`), plus the `i = 3` infinite families `n = 2^e + 3` (`erdos699_three_pow2_add3`, `p > 3`) and `n = 2^e - 1` (`erdos699_three_pow2_sub1`, `p >= 3`) for all `e >= 3`.
 - `Erdos699GenI.lean`: generalizes to all `i >= 1`, all primes `p >= i` with `i < p` or `e >= 2`, all `r < i`, all `n` with `p^e | n - r` and `n < 2 * p^e` (including `n = p^e + r`), and all `i <= j <= n / 2` (`erdos699_gen_i_prime_pow_dvd`, `erdos699_gen_i_prime_pow_add`).
+- `Erdos699K2.lean`: unconditionally eliminates all `k = 2` odd prime-power families `n = 2 * p^e + r` at `i = 3`, for all primes `p >= 3` with `p >= 5` or `e >= 2`, all `r in {0, 1, 2}`, and all `4 <= j <= (2 * p^e + r) / 2` (`erdos699_three_k2_prime_pow`).
 
 This covers the infinite families above only. It does not claim a full resolution of Erdos #699 or `i = 3` for arbitrary `k`.
 
@@ -45,6 +46,7 @@ lean -DautoImplicit=false Erdos699Pow2.lean
 lean -DautoImplicit=false Erdos699PrimePow.lean
 lean -DautoImplicit=false Erdos699General.lean
 lean -DautoImplicit=false Erdos699GenI.lean
+lean -DautoImplicit=false Erdos699K2.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -59,6 +61,7 @@ Axiom audit output:
 - `Erdos699General.erdos699_three_pow2_sub1`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699GenI.erdos699_gen_i_prime_pow_dvd`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699GenI.erdos699_gen_i_prime_pow_add`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699K2.erdos699_three_k2_prime_pow`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
