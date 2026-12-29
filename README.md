@@ -22,6 +22,7 @@ This covers the `k = 1` infinite families `n = 2^e + 1` and `n = 2^e + 2` only. 
 - `Erdos699Pow2.lean`: unconditionally eliminates `n = 2^e + 1` and `n = 2^e + 2` for all `e >= 3` and `4 <= j <= n / 2` (`erdos699_three_pow2_add1`, `erdos699_three_pow2_add2`).
 - `Erdos699PrimePow.lean`: unconditionally eliminates all `k = 1` odd prime-power families `p^e | n - r` with `n < 2 * p^e` (including `n = p^e + r`), for all primes `p >= 3` with `p >= 5` or `e >= 2`, all `r in {0, 1, 2}`, and all `4 <= j <= n / 2` (`erdos699_three_prime_pow_dvd`, `erdos699_three_prime_pow_add`).
 - `Erdos699General.lean`: proves the general Erdos-Szekeres (`p > i`) theorem for all `n, i, j` with `1 <= i < j <= n / 2` and `gcd(n, i!) = 1` (`erdos699_coprime_fact`), plus the `i = 3` infinite families `n = 2^e + 3` (`erdos699_three_pow2_add3`, `p > 3`) and `n = 2^e - 1` (`erdos699_three_pow2_sub1`, `p >= 3`) for all `e >= 3`.
+- `Erdos699GenI.lean`: generalizes to all `i >= 1`, all primes `p >= i` with `i < p` or `e >= 2`, all `r < i`, all `n` with `p^e | n - r` and `n < 2 * p^e` (including `n = p^e + r`), and all `i <= j <= n / 2` (`erdos699_gen_i_prime_pow_dvd`, `erdos699_gen_i_prime_pow_add`).
 
 This covers the infinite families above only. It does not claim a full resolution of Erdos #699 or `i = 3` for arbitrary `k`.
 
@@ -43,6 +44,7 @@ Toolchain: Lean `4.37.1`.
 lean -DautoImplicit=false Erdos699Pow2.lean
 lean -DautoImplicit=false Erdos699PrimePow.lean
 lean -DautoImplicit=false Erdos699General.lean
+lean -DautoImplicit=false Erdos699GenI.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
@@ -55,6 +57,8 @@ Axiom audit output:
 - `Erdos699General.erdos699_coprime_fact`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699General.erdos699_three_pow2_add3`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699General.erdos699_three_pow2_sub1`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699GenI.erdos699_gen_i_prime_pow_dvd`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699GenI.erdos699_gen_i_prime_pow_add`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
