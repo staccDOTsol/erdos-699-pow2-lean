@@ -17,6 +17,13 @@ This repository proves unconditionally in Lean 4.37.1 (with zero Mathlib, zero `
 
 This covers the `k = 1` infinite families `n = 2^e + 1` and `n = 2^e + 2` only. It does not claim a full resolution of Erdos #699 or `i = 3` for arbitrary `k`.
 
+## Files
+
+- `Erdos699Pow2.lean`: unconditionally eliminates `n = 2^e + 1` and `n = 2^e + 2` for all `e >= 3` and `4 <= j <= n / 2` (`erdos699_three_pow2_add1`, `erdos699_three_pow2_add2`).
+- `Erdos699PrimePow.lean`: unconditionally eliminates all `k = 1` odd prime-power families `p^e | n - r` with `n < 2 * p^e` (including `n = p^e + r`), for all primes `p >= 3` with `p >= 5` or `e >= 2`, all `r in {0, 1, 2}`, and all `4 <= j <= n / 2` (`erdos699_three_prime_pow_dvd`, `erdos699_three_prime_pow_add`).
+
+This covers the `k = 1` infinite families above only. It does not claim a full resolution of Erdos #699 or `i = 3` for arbitrary `k`.
+
 ## Proof Outline
 
 The proof uses only elementary absorption identities for binomial coefficients (no Kummer or Lucas theorems):
@@ -25,7 +32,7 @@ The proof uses only elementary absorption identities for binomial coefficients (
 2. If `p` is prime, `p | n - 1`, and `p \nmid C(n, j)`, then `p | j` or `p | j - 1`.
 3. If `p` is prime, `p | n - 2`, and `p \nmid C(n, j)`, then `p | j`, `p | j - 1`, or `p | j - 2`.
 
-Combined with elementary parity and modulo-8 arguments showing that `2^e + 1` is never a pure power of `3` (for `e >= 4`) or `5` (for `e >= 3`), every case leads to a small divisibility contradiction (`p | 1, 2, 4, 5` for `p >= 5` or `p >= 7`).
+For `Erdos699Pow2.lean`, elementary parity and modulo-8 arguments show that `2^e + 1` is never a pure power of `3` (`e >= 4`) or `5` (`e >= 3`), forcing a small divisibility contradiction. For `Erdos699PrimePow.lean`, prime-power absorption forces `p^e | j - t` for some `t <= r`, contradicting `2 <= j - t <= n / 2 < p^e`.
 
 ## Verification
 
@@ -33,13 +40,16 @@ Toolchain: Lean `4.37.1`.
 
 ```sh
 lean -DautoImplicit=false Erdos699Pow2.lean
+lean -DautoImplicit=false Erdos699PrimePow.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Axiom audit output from `Erdos699Pow2.lean`:
+Axiom audit output:
 
 - `Erdos699Pow2.erdos699_three_pow2_add1`: `[propext, Classical.choice, Quot.sound]`
 - `Erdos699Pow2.erdos699_three_pow2_add2`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699PrimePow.erdos699_three_prime_pow_dvd`: `[propext, Classical.choice, Quot.sound]`
+- `Erdos699PrimePow.erdos699_three_prime_pow_add`: `[propext, Classical.choice, Quot.sound]`
 
 No `sorry`, no `native_decide`, no custom axioms, no Mathlib, and no warnings.
 
