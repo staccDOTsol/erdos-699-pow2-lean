@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # erdos-699-pow2-lean
 
 Standalone zero-Mathlib Lean 4.37.1 formalization unconditionally eliminating the `k = 1` infinite families `n = 2^e + 1` and `n = 2^e + 2` (for all `e >= 3`) for Erdos Problem #699 at index `i = 3`.
